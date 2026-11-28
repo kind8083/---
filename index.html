@@ -1,0 +1,1624 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset=utf8>
+    <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <style>
+    :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+    html{scroll-padding-top:env(safe-area-inset-top,0px)}
+    body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
+    img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+    </style>
+    </head>
+    <body>
+<title>ЭЛЛАТ — обучение созданию украшений</title>
+<link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Tenor+Sans&display=swap"
+    />
+<style>
+/* =========================================================
+   СТИЛИ САЙТА
+   1. Цвета, шрифты, тени
+   2. Основа и типографика
+   3. Кнопки
+   4. Шапка и меню
+   5. Первый экран
+   6. Об обучении и результаты
+   7. Программа (аккордеоны)
+   8. Тарифы и цены
+   9. Бокс и автор
+   10. Галерея
+   11. Отзывы
+   12. Финальный призыв и подвал
+   13. Всплывающие окна
+   14. Анимация появления
+   15. Планшеты и телефоны
+   ========================================================= */
+
+/* ---------- 1. Цвета, шрифты, тени ---------- */
+:root {
+  --milk: #fdf8f4;
+  --blush: #fbeef0;
+  --beige: #ead9cb;
+  --ink: #33282a;
+  --choco: #4e342c;
+  --gold: #a8844f;
+  --soft: #75615c;
+  --white: #fffdfb;
+  color-scheme: light;
+  --display: "Tenor Sans", Georgia, serif;
+  --body: "Manrope", system-ui, sans-serif;
+  --shadow: 0 18px 50px rgba(78, 52, 44, 0.09);
+}
+
+/* ---------- 2. Основа и типографика ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  background: var(--milk);
+  color: var(--ink);
+  font: 400 16px/1.7 var(--body);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+.narrow {
+  max-width: 820px;
+}
+
+section {
+  padding-block: clamp(60px, 9vw, 120px);
+}
+
+.tint {
+  background: var(--blush);
+}
+
+.center {
+  text-align: center;
+  margin-inline: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(34px, 5.4vw, 66px);
+  text-transform: uppercase;
+  margin: 18px 0 24px;
+}
+
+h2 {
+  font-size: clamp(27px, 3.8vw, 44px);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+h3 {
+  font-size: 21px;
+}
+
+.lead {
+  font-size: 18px;
+  color: var(--soft);
+  max-width: 56ch;
+  margin-bottom: 30px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 90px);
+  align-items: center;
+}
+
+.split > * {
+  min-width: 0;
+}
+
+/* Скрытый набор фигур логотипа */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- 3. Кнопки ---------- */
+.btn {
+  display: inline-block;
+  font: 500 15px var(--body);
+  padding: 15px 30px;
+  border-radius: 99px;
+  border: 1px solid var(--choco);
+  background: var(--choco);
+  color: var(--white);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--choco);
+}
+
+.btn.gold {
+  background: #d9bd8b;
+  border-color: #d9bd8b;
+  color: var(--ink);
+}
+
+.btn.small {
+  padding: 9px 18px;
+  font-size: 13px;
+}
+
+/* ---------- 4. Шапка и меню ---------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(251, 238, 240, 0.94);
+  backdrop-filter: blur(10px);
+}
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 70px;
+}
+
+.logo {
+  margin-right: auto;
+}
+
+.logo {
+  color: var(--ink);
+}
+
+.word {
+  display: block;
+  height: 34px;
+  width: 104px;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+#burger {
+  display: none;
+  background: none;
+  border: 0;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+#burger i {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: var(--ink);
+  margin: 7px auto;
+}
+
+/* ---------- 5. Первый экран ---------- */
+.hero {
+  background: linear-gradient(160deg, var(--blush) 55%, var(--milk));
+  padding-block: clamp(40px, 6vw, 80px);
+}
+
+.hero .split {
+  grid-template-columns: 1.2fr 0.8fr;
+}
+
+.sign {
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 17px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.arch img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 999px 999px 24px 24px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- 6. Об обучении и результаты ---------- */
+.round {
+  width: 100%;
+  aspect-ratio: 5/4;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.collage {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.collage img {
+  width: 100%;
+  border-radius: 22px;
+  object-fit: cover;
+  aspect-ratio: 4/5;
+}
+
+.collage img + img {
+  aspect-ratio: 1;
+  margin-bottom: -32px;
+}
+
+.gems {
+  list-style: none;
+}
+
+.gems li {
+  position: relative;
+  padding: 7px 0 7px 26px;
+}
+
+.gems li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 16px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+}
+
+.card {
+  background: var(--white);
+  border-radius: 22px;
+  padding: 32px 28px;
+  box-shadow: var(--shadow);
+}
+
+.card .gem {
+  display: block;
+  width: 44px;
+  height: 35px;
+  margin-bottom: 18px;
+  color: var(--choco);
+}
+
+/* ---------- 7. Программа (аккордеоны) ---------- */
+.acc {
+  border-bottom: 1px solid var(--beige);
+}
+
+.acc summary {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  padding: 22px 0;
+  font: 400 19px/1.35 var(--display);
+}
+
+.acc summary::-webkit-details-marker {
+  display: none;
+}
+
+.acc summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--gold);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.acc[open] summary::after {
+  content: "−";
+}
+
+.num {
+  color: var(--gold);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.acc ul,
+.acc p {
+  padding: 0 0 22px;
+  color: var(--soft);
+}
+
+.acc ul {
+  padding-left: 20px;
+}
+
+.acc ol {
+  padding: 0 0 22px 20px;
+  color: var(--soft);
+}
+
+.acc li {
+  padding-block: 3px;
+}
+
+.acc .gems {
+  padding-bottom: 22px;
+}
+
+.acc .gems li {
+  padding: 4px 0 4px 26px;
+}
+
+.acc .gems li::before {
+  top: 13px;
+}
+
+.acc.plain {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 22px 0;
+  font: 400 19px/1.35 var(--display);
+}
+
+.acc em {
+  font-size: 12px;
+  font-style: normal;
+  border: 1px solid var(--gold);
+  border-radius: 99px;
+  padding: 1px 9px;
+  white-space: nowrap;
+}
+
+/* ---------- 8. Тарифы и цены ---------- */
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--white);
+  border: 1px solid var(--beige);
+  border-radius: 30px;
+  padding: clamp(24px, 4vw, 46px);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.plan h3 {
+  font-size: clamp(21px, 6vw, 30px);
+  text-transform: uppercase;
+}
+
+.plan .gems {
+  flex: 1;
+}
+
+.plan.vip {
+  background: var(--choco);
+  color: var(--white);
+  border-color: var(--gold);
+}
+
+.vip .plus {
+  color: #ecd3a4;
+  font-weight: 700;
+}
+
+.vip .plus::before {
+  background: #ecd3a4;
+}
+
+.badge {
+  position: absolute;
+  top: -14px;
+  right: 28px;
+  background: #d9bd8b;
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 3px 16px;
+  font-size: 13px;
+}
+
+.note {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.more {
+  background: none;
+  border: 1px dashed var(--gold);
+  border-radius: 14px;
+  padding: 12px;
+  color: inherit;
+  font: 700 14px var(--body);
+  cursor: pointer;
+}
+
+.more:hover {
+  background: rgba(168, 132, 79, 0.14);
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.price s {
+  opacity: 0.6;
+  font-size: 20px;
+}
+
+.price strong {
+  font: 400 clamp(38px, 5vw, 52px) / 1.1 var(--display);
+}
+
+/* ---------- 9. Бокс и автор ---------- */
+#box .price {
+  margin-bottom: 12px;
+}
+
+.warn {
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-weight: 700;
+  margin-bottom: 26px;
+}
+
+dt {
+  font: 400 19px var(--display);
+  margin-top: 18px;
+}
+
+.todo {
+  border: 1px dashed var(--gold);
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+dd.todo {
+  margin-top: 6px;
+  padding: 10px 14px;
+}
+
+/* ---------- 10. Галерея ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 260px;
+  grid-auto-flow: dense;
+  gap: 14px;
+}
+
+.shot {
+  border: 0;
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--beige);
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.shot:hover img {
+  transform: scale(1.05);
+}
+
+.s1,
+.s4 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* ---------- 11. Отзывы ---------- */
+.grid3,
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.review {
+  background: var(--white);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  padding-bottom: 22px;
+  min-width: 0;
+}
+
+.work {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px 12px;
+}
+
+.who img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review p {
+  margin-inline: 20px;
+  padding: 14px;
+}
+
+/* ---------- 12. Финальный призыв и подвал ---------- */
+.final {
+  background: var(--beige);
+}
+
+.final .gem {
+  display: block;
+  width: 80px;
+  height: 63px;
+  color: var(--choco);
+  margin: 0 auto 24px;
+}
+
+.final .lead {
+  margin-inline: auto;
+}
+
+footer {
+  background: var(--blush);
+  padding-block: 50px;
+  font-size: 14px;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.foot-logo {
+  width: 210px;
+  height: 126px;
+  color: var(--ink);
+  align-self: start;
+}
+
+footer p {
+  margin-top: 10px;
+  width: fit-content;
+}
+
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.legal button {
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* ---------- 13. Всплывающие окна ---------- */
+#program-modal {
+  width: min(640px, calc(100% - 24px));
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 0 clamp(18px, 4vw, 34px) 20px;
+}
+
+.p-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  padding: 20px 0 12px;
+  z-index: 1;
+}
+
+.p-head h3 {
+  margin: 0;
+}
+
+.p-head button {
+  background: none;
+  border: 0;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--choco);
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+dialog {
+  margin: auto;
+  border: 0;
+  border-radius: 24px;
+  background: var(--white);
+  color: var(--ink);
+  padding: 32px;
+  width: min(440px, calc(100% - 32px));
+}
+
+dialog::backdrop {
+  background: rgba(40, 25, 22, 0.75);
+}
+
+dialog h3 {
+  margin-bottom: 12px;
+}
+
+dialog p {
+  margin-bottom: 22px;
+}
+
+#lightbox {
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  padding: 12px;
+  text-align: center;
+}
+
+#lightbox img {
+  max-height: 76vh;
+  width: min(700px, 100%);
+  object-fit: contain;
+  margin: 0 auto 10px;
+}
+
+#lightbox button {
+  background: none;
+  border: 0;
+  font: 500 18px var(--body);
+  color: var(--choco);
+  padding: 6px 18px;
+  cursor: pointer;
+}
+
+/* ---------- 14. Анимация появления ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s,
+    transform 0.8s;
+}
+
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 15. Планшеты и телефоны ---------- */
+@media (max-width: 1000px) {
+  #burger {
+    display: block;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 70px;
+    flex-direction: column;
+    gap: 0;
+    background: var(--blush);
+    padding: 8px 20px 20px;
+    box-shadow: var(--shadow);
+  }
+  nav.open {
+    display: flex;
+  }
+  nav a {
+    padding: 12px 0;
+    font-size: 16px;
+  }
+  .grid3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .split,
+  .hero .split,
+  .plans {
+    grid-template-columns: 1fr;
+  }
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+  .reviews {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 20px;
+  }
+  .review {
+    flex: 0 0 82%;
+    scroll-snap-align: center;
+  }
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 170px;
+  }
+  .top .btn {
+    display: none;
+  }
+  .actions .btn {
+    width: 100%;
+  }
+  .collage {
+    margin-bottom: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+
+    <!-- Логотип: рисуется один раз, дальше подключается через <use> -->
+    <svg class="sprite" aria-hidden="true">
+      <defs>
+        <g id="logo-gem">
+          <g
+            transform="translate(490 55) scale(.2)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="9"
+            stroke-linejoin="round"
+            opacity=".6"
+          >
+            <path
+              d="M135 252L255 92H645L765 252L450 592ZM135 252H765M255 92L315 252L440 92L575 252L645 92M315 252L450 592L575 252"
+            />
+          </g>
+        </g>
+        <g id="logo-word">
+          <g transform="translate(250 230) scale(.33333)" fill="currentColor">
+            <path
+              d="M84 213C130 106 232 38 352 38C522 38 642 166 642 330C642 484 522 604 366 604C246 604 138 534 86 432L120 413C168 512 262 590 366 590C494 590 592 478 592 327C592 164 486 49 350 49C250 49 166 125 126 242Z"
+            />
+            <path d="M424 322H600V337H424Z" />
+            <path d="M830 42L966 580H916L813 146L722 580H702L823 80Z" />
+            <path d="M1140 42L1278 580H1228L1123 146L1035 580H1017L1133 80Z" />
+            <path d="M1460 42L1608 580H1556L1446 146L1351 580H1331L1453 80Z" />
+            <path d="M1383 387H1512V401H1383Z" />
+            <path d="M1655 46H1904V62H1655ZM1752 55H1806V580H1752Z" />
+          </g>
+        </g>
+      </defs>
+    </svg>
+
+    <!-- ==================== ШАПКА ==================== -->
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="#hero"
+          ><svg class="word" viewBox="272 238 620 202" role="img" aria-label="ЭЛЛАТ">
+            <use href="#logo-word" /></svg
+        ></a>
+        <nav id="nav">
+          <a href="#about">Об обучении</a><a href="#program">Программа</a
+          ><a href="#tariffs">Тарифы</a><a href="#box">Бокс</a><a href="#author">Автор</a
+          ><a href="#faq">Вопросы</a>
+        </nav>
+        <a class="btn small" href="#tariffs">Выбрать тариф</a>
+        <button
+          id="burger"
+          type="button"
+          aria-label="Меню"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <i></i><i></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <!-- ==================== 1. ПЕРВЫЙ ЭКРАН ==================== -->
+      <section id="hero" class="hero">
+        <div class="wrap split">
+          <div>
+            <p class="sign">Авторское обучение от Эльвиры Латыйповой</p>
+            <h1>Научись создавать украшения с нуля</h1>
+            <p class="lead">
+              От первого украшения до собственного творческого бизнеса. Освой создание украшений,
+              найди свой стиль и открой новые возможности вместе с Эльвирой Латыйповой.
+            </p>
+            <div class="actions">
+              <a class="btn" href="#tariffs">Выбрать тариф</a
+              ><a class="btn ghost" href="#about">Подробнее об обучении</a>
+            </div>
+          </div>
+          <figure class="arch">
+            <img src="img/6.jpg" alt="Украшения ручной работы" width="900" height="1100" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ==================== 2. ОБ ОБУЧЕНИИ ==================== -->
+      <section id="about">
+        <div class="wrap split">
+          <div class="collage reveal">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMTAwMCIgdmlld0JveD0iMCAwIDgwMCAxMDAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YzZWFkZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzY2NiOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjEwMDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAwLjAgNDYwLjApIHNjYWxlKDEuMzMzMzMzMzMzMzMzMzMzMykiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSI0MDAuMCIgeT0iNjA2LjY2NjY2NjY2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjM0LjY2NjY2NjY2NjY2NjY2NCIgZmlsbD0iIzZiNGEzYyI+0KTQvtGC0L4g0L/RgNC+0YbQtdGB0YHQsCAxPC90ZXh0Pjwvc3ZnPg==" alt="Процесс создания украшения" loading="lazy" /><img
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmYmVlZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOWNmZDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAwLjAgMzYwLjApIHNjYWxlKDEuMzMzMzMzMzMzMzMzMzMzMykiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSI0MDAuMCIgeT0iNTA2LjY2NjY2NjY2NjY2NjYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNC42NjY2NjY2NjY2NjY2NjQiIGZpbGw9IiM2YjRhM2MiPtCk0L7RgtC+INC/0YDQvtGG0LXRgdGB0LAgMjwvdGV4dD48L3N2Zz4="
+              alt="Материалы в работе"
+              loading="lazy"
+            />
+          </div>
+          <div class="reveal">
+            <h2>Твоё творчество может стать больше</h2>
+            <p class="lead">
+              Обучение подходит даже тем, кто никогда раньше не создавал украшения. Начинаем с
+              инструментов и креплений и идём шаг за шагом.
+            </p>
+            <ul class="gems">
+              <li>Обучение с нуля</li>
+              <li>Пошаговые видеоуроки</li>
+              <li>14 красивых украшений</li>
+              <li>Подбор материалов и инструментов</li>
+              <li>Возможность создать собственную коллекцию</li>
+              <li>Практические знания для дальнейшего заработка</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. ЧТО ТЫ ПОЛУЧИШЬ ==================== -->
+      <section class="tint">
+        <div class="wrap">
+          <h2 class="center">Что ты получишь после обучения?</h2>
+          <div class="grid3">
+            <article class="card reveal">
+              <svg class="gem" viewBox="512 68 142 111" aria-hidden="true">
+                <use href="#logo-gem" />
+              </svg>
+              <h3>Научишься создавать украшения своими руками</h3>
+            </article>
+            <article class="card reveal">
+              <svg class="gem" viewBox="512 68 142 111" aria-hidden="true">
+                <use href="#logo-gem" />
+              </svg>
+              <h3>Разберёшься в инструментах и фурнитуре</h3>
+            </article>
+            <article class="card reveal">
+              <svg class="gem" viewBox="512 68 142 111" aria-hidden="true">
+                <use href="#logo-gem" />
+              </svg>
+              <h3>Узнаешь, как правильно рассчитывать стоимость изделий</h3>
+            </article>
+            <article class="card reveal">
+              <svg class="gem" viewBox="512 68 142 111" aria-hidden="true">
+                <use href="#logo-gem" />
+              </svg>
+              <h3>Научишься красиво фотографировать свои работы</h3>
+            </article>
+            <article class="card reveal">
+              <svg class="gem" viewBox="512 68 142 111" aria-hidden="true">
+                <use href="#logo-gem" />
+              </svg>
+              <h3>Сможешь создать собственную капсулу украшений</h3>
+            </article>
+            <article class="card reveal">
+              <svg class="gem" viewBox="512 68 142 111" aria-hidden="true">
+                <use href="#logo-gem" />
+              </svg>
+              <h3>Узнаешь, как развивать своё творческое направление</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. ПРОГРАММА ==================== -->
+      <section id="program">
+        <div class="wrap narrow">
+          <h2 class="center">5 модулей — от нуля до собственных украшений</h2>
+          <!-- Модули подставляются из js/data.js -->
+          <div id="program-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. ТАРИФЫ ==================== -->
+      <section id="tariffs" class="tint">
+        <div class="wrap">
+          <h2 class="center">Тарифы обучения</h2>
+          <p class="lead center">
+            Хочешь учиться в своём темпе без обратной связи — выбирай «Самостоятельный». Нужно
+            сопровождение Эльвиры — «ВИП».
+          </p>
+          <div class="plans">
+            <article class="plan reveal">
+              <h3>Самостоятельный</h3>
+              <p>Для тех, кто хочет самостоятельно проходить обучение без обратной связи.</p>
+              <p class="price"><s>14 999 ₽</s><strong>9 999 ₽</strong></p>
+              <ul class="gems">
+                <li>5 модулей + 14 украшений</li>
+                <li>Инструменты и виды креплений</li>
+                <li>Ценообразование украшений</li>
+                <li>Как сочетать украшения с одеждой?</li>
+                <li>Как фотографировать украшения?</li>
+                <li>Где брать вдохновение?</li>
+                <li>Как создать свою первую капсулу?</li>
+                <li>Канал с поставщиками (розница и опт)</li>
+                <li>Ссылки на фурнитуру в маркетплейсах</li>
+                <li>Онлайн-обучение в записи</li>
+                <li>Доступ к урокам на 12 месяцев</li>
+                <li>Сертификат о прохождении обучения</li>
+                <li>Закрытый канал поставщиков с доступом навсегда</li>
+              </ul>
+              <button class="more" type="button" data-program="self">Программа по модулям</button>
+              <button class="btn ghost" type="button" data-buy="self">Выбрать тариф</button>
+            </article>
+            <article class="plan vip reveal">
+              <span class="badge">Самый полный</span>
+              <h3>ВИП</h3>
+              <p>Для тех, кто хочет получить полное сопровождение Эльвиры Латыйповой.</p>
+              <p class="price"><s>19 999 ₽</s><strong>15 999 ₽</strong></p>
+              <ul class="gems">
+                <li>5 модулей + 14 украшений</li>
+                <li>Инструменты и виды креплений</li>
+                <li>Ценообразование украшений</li>
+                <li>Как сочетать украшения с одеждой?</li>
+                <li>Как фотографировать украшения?</li>
+                <li>Где брать вдохновение?</li>
+                <li>Как создать свою первую капсулу?</li>
+                <li class="plus">Как упаковать социальные сети?</li>
+                <li class="plus">Как провести свой первый мастер-класс?</li>
+                <li class="plus">Как начать сотрудничество с бьюти-салонами и шоурумами?</li>
+                <li>Канал с поставщиками (розница и опт)</li>
+                <li>Ссылки на фурнитуру в маркетплейсах</li>
+                <li>Онлайн-обучение в записи</li>
+                <li>Доступ к урокам на 12 месяцев</li>
+                <li>Сертификат о прохождении обучения</li>
+                <li>Закрытый канал поставщиков с доступом навсегда</li>
+                <li class="plus">Чат единомышленниц</li>
+                <li class="plus">Поддержка 24/7</li>
+                <li class="plus">Одна офлайн-встреча с участницами</li>
+              </ul>
+              <p class="note">Выделенные пункты есть только в тарифе «ВИП».</p>
+              <button class="more" type="button" data-program="vip">Программа по модулям</button>
+              <button class="btn gold" type="button" data-buy="vip">Выбрать VIP</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. БОКС ==================== -->
+      <section id="box">
+        <div class="wrap split">
+          <figure class="reveal">
+            <img
+              class="round"
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEwMDAgODAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2Y3ZTRlNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2VhZDdjNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAwLjAgMzYwLjApIHNjYWxlKDEuMzMzMzMzMzMzMzMzMzMzMykiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSI1MDAuMCIgeT0iNTA2LjY2NjY2NjY2NjY2NjYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNC42NjY2NjY2NjY2NjY2NjQiIGZpbGw9IiM2YjRhM2MiPtCk0L7RgtC+INC90LDQsdC+0YDQsCAo0LHQvtC60YHQsCk8L3RleHQ+PC9zdmc+"
+              alt="Набор с инструментами, бусинами и фурнитурой"
+              loading="lazy"
+            />
+          </figure>
+          <div class="reveal">
+            <h2>Бокс для создания 14 украшений</h2>
+            <p class="lead">
+              Готовый набор инструментов и материалов, необходимых для создания 14 украшений во
+              время обучения.
+            </p>
+            <p class="price"><strong>9 999 ₽</strong></p>
+            <p class="warn">Бокс приобретается отдельно от стоимости курса</p>
+            <button class="btn" type="button" data-buy="box">Узнать о наборе</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. ОБ АВТОРЕ (замените тексты в рамках) ==================== -->
+      <section id="author" class="tint">
+        <div class="wrap split">
+          <figure class="arch reveal">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMTAwMCIgdmlld0JveD0iMCAwIDgwMCAxMDAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YzZWFkZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzY2NiOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjEwMDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAwLjAgNDYwLjApIHNjYWxlKDEuMzMzMzMzMzMzMzMzMzMzMykiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSI0MDAuMCIgeT0iNjA2LjY2NjY2NjY2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjM0LjY2NjY2NjY2NjY2NjY2NCIgZmlsbD0iIzZiNGEzYyI+0KTQvtGC0L4g0K3Qu9GM0LLQuNGA0Ys8L3RleHQ+PC9zdmc+" alt="Эльвира Латыйпова" loading="lazy" />
+          </figure>
+          <div class="reveal">
+            <h2>Твой наставник — Эльвира Латыйпова</h2>
+            <dl>
+              <dt>История</dt>
+              <dd class="todo">Как Эльвира пришла к созданию украшений.</dd>
+              <dt>Опыт</dt>
+              <dd class="todo">Сколько лет в деле, чем занимается.</dd>
+              <dt>Достижения</dt>
+              <dd class="todo">Только подтверждённые факты.</dd>
+              <dt>Подход к обучению</dt>
+              <dd class="todo">Как проходят уроки и работа с ученицами.</dd>
+              <dt>Личная философия</dt>
+              <dd class="todo">Что для Эльвиры главное в украшениях.</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. ГАЛЕРЕЯ (чтобы добавить фото, скопируйте один блок button) ==================== -->
+      <section id="gallery">
+        <div class="wrap">
+          <h2 class="center">Галерея украшений</h2>
+          <p class="lead center">Нажми на фото, чтобы рассмотреть ближе.</p>
+          <div class="gallery">
+            <button class="shot s1" type="button" aria-label="Увеличить фото 1">
+              <img src="img/6.jpg" alt="Украшение 1" loading="lazy" />
+            </button>
+            <button class="shot s2" type="button" aria-label="Увеличить фото 2">
+              <img src="img/2.jpg" alt="Украшение 2" loading="lazy" />
+            </button>
+            <button class="shot s3" type="button" aria-label="Увеличить фото 3">
+              <img src="img/3.jpg" alt="Украшение 3" loading="lazy" />
+            </button>
+            <button class="shot s4" type="button" aria-label="Увеличить фото 4">
+              <img src="img/4.jpg" alt="Украшение 4" loading="lazy" />
+            </button>
+            <button class="shot s5" type="button" aria-label="Увеличить фото 5">
+              <img src="img/7.jpg" alt="Украшение 5" loading="lazy" />
+            </button>
+            <button class="shot s6" type="button" aria-label="Увеличить фото 6">
+              <img src="img/5.jpg" alt="Украшение 6" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 9. ОТЗЫВЫ ==================== -->
+      <section class="tint">
+        <div class="wrap">
+          <h2 class="center">Результаты наших учениц</h2>
+          <div class="reviews">
+            <article class="review">
+              <img
+                class="work"
+                src="img/отзыв 1.jpg"
+                alt="Украшение ученицы"
+                loading="lazy"
+              />
+              <div class="who">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmYmVlZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOWNmZDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAwLjAgMTgwLjApIHNjYWxlKDAuNjY2NjY2NjY2NjY2NjY2NikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSIyMDAuMCIgeT0iMjUzLjMzMzMzMzMzMzMzMzMxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNy4zMzMzMzMzMzMzMzMzMzIiIGZpbGw9IiM2YjRhM2MiPtCk0L7RgtC+INGD0YfQtdC90LjRhtGLPC90ZXh0Pjwvc3ZnPg==" alt="Фото ученицы" loading="lazy" /><b
+                  >Rinata</b
+                >
+              </div>
+              <p class="todo">Добрый день )
+Меня занесло в украшения не просто с головой) а всем сердцем и душой🤍
+В конце сентября открыла торговый остров в самом крупном Торговом центре нашего города✨
+Принимаю заказы, меня приглашают с украшениями на модные мероприятия) и могу сказать, что в принципе это стало моим основным делом)
+Я очень рада, что мне повезло как-то наткнуться на вашу страницу и приобрести свою мечту - обучение по украшениям✨
+ Я очень благодарна вам за возможность обучиться и расти в таком красивом деле🌸
+Сейчас планы "Наполеоновские") знаю, что в этом деле ещё можно развиваться и развиваться. Это не может не вдохновлять✨</p>
+            </article>
+            <article class="review">
+              <img
+                class="work"
+                src="img/отзыв 2.jpg"
+                alt="Украшение ученицы"
+                loading="lazy"
+              />
+              <div class="who">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmN2U0ZTYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWQ3YzYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAwLjAgMTgwLjApIHNjYWxlKDAuNjY2NjY2NjY2NjY2NjY2NikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSIyMDAuMCIgeT0iMjUzLjMzMzMzMzMzMzMzMzMxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNy4zMzMzMzMzMzMzMzMzMzIiIGZpbGw9IiM2YjRhM2MiPtCk0L7RgtC+INGD0YfQtdC90LjRhtGLPC90ZXh0Pjwvc3ZnPg==" alt="Фото ученицы" loading="lazy" /><b
+                  >Юлия</b
+                >
+              </div>
+              <p class="todo">Эльвира , хочу сказать Вам огромное спасибо, за обучение 
+это очень большая работа которую вы проделали для нас для своих учениц ! ❤️
+
+Пришла я на обучение так как очень люблю украшение ручной работы!
+В них заложена большая энергия 🔥 и теперь я сама понимаю , что мы делаем это с душой и любовью для своих клиентов! 
+
+
+Работа с Вами шла на одном дыхании  , ждала урока с нетерпением .😊
+Если были вопросы всегда отвечаете очень быстро 💨 
+
+Ни капли не жалею , что пошла на обучение, это хороший опыт . Теперь я знаю как сделать нереально крутое украшение 🔥
+
+Дальнейшего процветания и творческих успехов ! 🌸
+
+На данный момент я уже продала 4 украшения 🎉</p>
+            </article>
+            <article class="review">
+              
+              <div class="who">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmM2VhZGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlM2NjYjgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAwLjAgMTgwLjApIHNjYWxlKDAuNjY2NjY2NjY2NjY2NjY2NikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSIyMDAuMCIgeT0iMjUzLjMzMzMzMzMzMzMzMzMxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNy4zMzMzMzMzMzMzMzMzMzIiIGZpbGw9IiM2YjRhM2MiPtCk0L7RgtC+INGD0YfQtdC90LjRhtGLPC90ZXh0Pjwvc3ZnPg==" alt="Фото ученицы" loading="lazy" /><b
+                  >Кристина</b
+                >
+              </div>
+              <p class="todo">На своей коллеге по работе я увидела красивые украшения, спросила её откуда такая красота? 😍 она дала мне контакты Эльвиры, конечно же я стала её клиентом, а когда она объявила об обучении, я решила, что мне это точно нужно!!)))  ведь я любое украшение смогу сделать сама! И я не ошиблась, с нетерпением ждала каждого следующего урока, с удовольствием надеваю их каждый день, и хочу творить дальше)  присматриваю чтобы мне хотелось для себя нового создать. И конечно, моя подруга случайно зашедшая в гости, купила сразу три украшения😍 она тоже не смогла пройти мимо🤗</p>
+            </article>
+
+            <article class="review">
+              
+              <div class="who">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmYmVlZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOWNmZDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAwLjAgMTgwLjApIHNjYWxlKDAuNjY2NjY2NjY2NjY2NjY2NikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSIyMDAuMCIgeT0iMjUzLjMzMzMzMzMzMzMzMzMxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNy4zMzMzMzMzMzMzMzMzMzIiIGZpbGw9IiM2YjRhM2MiPtCk0L7RgtC+INGD0YfQtdC90LjRhtGLPC90ZXh0Pjwvc3ZnPg==" alt="Фото ученицы" loading="lazy" /><b
+                  >Елена Разуваева</b
+                >
+              </div>
+              <p class="todo">Привет! Пришла к тебе на обучение, потому что люблю украшения и конечно люблю также заниматься чем то, что приносит мне удовольствие. ☺️
+Работать было с тобой очень легко, все видео понятные, есть также подробные фото. Для меня сложностей не было. 😉
+В результате у меня получилось 14 украшений 😍, я прямо кайфую от каждого. А ещё очень многие клиенты уже хотят приобрести мои украшения и ждут пока я оценю их, а также одна клиентка уже дала заказ на чокер с её крестиком из серебра.
+Я очень рада, что именно у тебя взяла обучение! Спасибо большое!!!! Дальнейших успехов и побольше красивых украшений!!!! 😘😘😘</p>
+            </article>
+
+            
+          </div>
+        </div>
+      </section>
+
+      
+
+      <!-- ==================== 10. ЧАСТЫЕ ВОПРОСЫ ==================== -->
+      <section id="faq">
+        <div class="wrap narrow">
+          <h2 class="center">Частые вопросы</h2>
+          <details class="acc">
+            <summary><span>Подойдёт ли обучение новичкам?</span></summary>
+            <p>
+              Да. Обучение построено с нуля и подходит тем, кто никогда раньше не создавал
+              украшения.
+            </p>
+          </details>
+          <details class="acc">
+            <summary><span>Нужен ли опыт создания украшений?</span></summary>
+            <p>Нет, опыт не нужен. Уроки пошаговые, в записи.</p>
+          </details>
+          <details class="acc">
+            <summary><span>Какие инструменты необходимы?</span></summary>
+            <p>
+              Инструменты и виды креплений разбираются в обучении. Всё нужное для 14 украшений
+              собрано в боксе, он приобретается отдельно.
+              <span class="todo">Добавьте список инструментов.</span>
+            </p>
+          </details>
+          <details class="acc">
+            <summary><span>Сколько длится обучение?</span></summary>
+            <p>
+              Вы проходите уроки в записи.
+              <span class="todo">Укажите примерную длительность программы.</span>
+            </p>
+          </details>
+          <details class="acc">
+            <summary><span>Как долго доступен курс?</span></summary>
+            <p>
+              Доступ к урокам открыт на 12 месяцев. Закрытый канал поставщиков доступен навсегда.
+            </p>
+          </details>
+          <details class="acc">
+            <summary><span>В чём отличие тарифов?</span></summary>
+            <p>
+              «Самостоятельный» проходят без обратной связи. В «ВИП» добавлены темы про социальные
+              сети, первый мастер-класс и сотрудничество с салонами и шоурумами, а также чат,
+              поддержка 24/7 и одна офлайн-встреча.
+            </p>
+          </details>
+          <details class="acc">
+            <summary><span>Можно ли приобрести бокс отдельно?</span></summary>
+            <p>
+              Бокс оплачивается отдельно от курса и стоит 9 999 ₽.
+              <span class="todo">Уточните, можно ли купить бокс без курса.</span>
+            </p>
+          </details>
+          <details class="acc">
+            <summary><span>Как проходит VIP-сопровождение?</span></summary>
+            <p>
+              В тариф входят поддержка 24/7, чат единомышленниц и одна офлайн-встреча с участницами.
+              <span class="todo">Опишите, где и как проходит общение, город и дату встречи.</span>
+            </p>
+          </details>
+          <details class="acc">
+            <summary><span>Выдаётся ли сертификат?</span></summary>
+            <p>Да, в обоих тарифах есть сертификат о прохождении обучения.</p>
+          </details>
+          <details class="acc">
+            <summary><span>Как приобрести обучение?</span></summary>
+            <p>
+              Выберите тариф и нажмите кнопку на его карточке.
+              <span class="todo">Опишите порядок оплаты.</span>
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ==================== 11. ФИНАЛЬНЫЙ ПРИЗЫВ ==================== -->
+      <section class="final">
+        <div class="wrap center">
+          <svg class="gem" viewBox="512 68 142 111" aria-hidden="true">
+            <use href="#logo-gem" />
+          </svg>
+          <h2>Твои первые украшения начинаются здесь</h2>
+          <p class="lead">
+            Сделай первый шаг к новому увлечению, собственному стилю и возможностям заработка.
+          </p>
+          <a class="btn gold" href="#tariffs">Начать обучение</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 12. ПОДВАЛ ==================== -->
+    <footer>
+      <div class="wrap">
+        <svg
+          class="foot-logo"
+          viewBox="180 60 806 480"
+          role="img"
+          aria-label="ЭЛЛАТ: украшения, обучение, мастер-классы"
+        >
+          <use href="#logo-gem" />
+          <use href="#logo-word" />
+          <text
+            x="188"
+            y="515"
+            textLength="790"
+            lengthAdjust="spacingAndGlyphs"
+            font-family="Manrope,Arial,sans-serif"
+            font-size="54"
+            fill="currentColor"
+            opacity=".8"
+          >
+            украшения•обучение•мк
+          </text>
+        </svg>
+        <div>
+          <b>Эльвира Латыйпова</b>
+          <p class="todo">Телефон и e-mail</p>
+          <p class="todo">Ссылки на социальные сети</p>
+        </div>
+        <div class="legal">
+          <button type="button" data-doc="privacy">Политика конфиденциальности</button>
+          <button type="button" data-doc="terms">Пользовательское соглашение</button>
+          <button type="button" data-doc="pay">Информация об оплате</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== ВСПЛЫВАЮЩИЕ ОКНА ==================== -->
+    <dialog id="modal">
+      <h3 id="m-title"></h3>
+      <p id="m-text"></p>
+      <button class="btn small" type="button" data-close>Закрыть</button>
+    </dialog>
+    <dialog id="program-modal" aria-labelledby="p-title">
+      <div class="p-head">
+        <h3 id="p-title"></h3>
+        <button type="button" data-close aria-label="Закрыть">×</button>
+      </div>
+      <div id="p-body"></div>
+    </dialog>
+    <dialog id="lightbox">
+      <img id="big" alt="" />
+      <div>
+        <button type="button" data-step="-1" aria-label="Предыдущее">‹</button
+        ><button type="button" data-close>Закрыть</button
+        ><button type="button" data-step="1" aria-label="Следующее">›</button>
+      </div>
+    </dialog>
+  <script>
+/* =========================================================
+   ДАННЫЕ САЙТА — всё, что чаще всего меняется
+   1. Ссылки на оплату
+   2. Тексты всплывающих окон
+   3. Программа обучения
+   ========================================================= */
+
+/* 1. Ссылки на оплату (вставьте между кавычками) */
+const LINKS = {
+  self: "",
+  vip: "",
+  box: "",
+};
+
+/* 2. Тексты окон: [заголовок, текст] */
+const TEXTS = {
+  self: ["Тариф «Самостоятельный» — 9 999 ₽", "Здесь будет ссылка на оплату."],
+  vip: ["Тариф «ВИП» — 15 999 ₽", "Здесь будет ссылка на оплату."],
+  box: [
+    "Бокс на 14 украшений — 9 999 ₽",
+    "Приобретается отдельно от курса. Здесь будет ссылка для заказа.",
+  ],
+  privacy: ["Политика конфиденциальности", "Здесь будет текст документа от заказчика."],
+  terms: ["Пользовательское соглашение", "Здесь будет текст документа от заказчика."],
+  pay: ["Информация об оплате", "Здесь будут способы оплаты, порядок возврата и реквизиты."],
+};
+
+/* 3. Программа обучения
+   items    — пункты модуля
+   vipItems — пункты только для тарифа «ВИП»
+   gems     — true: список с ромбиками вместо цифр */
+const PROGRAM = [
+  {
+    title: "Организационный: как подготовиться к обучению",
+  },
+  {
+    title: "Поставщики и материалы",
+    items: [
+      "Розничные и оптовые поставщики в закрытом канале с доступом навсегда",
+      "Список расходных материалов",
+      "Как заказать фурнитуру?",
+      "Упаковка и выставочное оборудование для украшений",
+    ],
+  },
+  {
+    title: "Инструменты и крепления",
+    items: ["Инструменты и расходные материалы. Знакомство с ними", "Виды крепления"],
+  },
+  {
+    title: "Техническая часть. Сборка украшений",
+    gems: true,
+    items: [
+      "Простой чокер с подвеской",
+      "Серьги-трансформеры с подвеской (подвески на пине, бублики)",
+      "Колье из натурального камня с замком-тогл и подвеской",
+      "Цепь с замком-тогл и подвеской",
+      "Комбинированное колье из цепи и камней с подвеской",
+      "Кольцо на леске-резинке",
+      "Кольцо с кисточкой",
+      "Браслет из камней на леске-резинке",
+      "Кольцо двухрядовое с кристаллом на леске-резинке",
+      "Чокер с бантиком",
+      "Сотуар",
+      "Серьги «английский замок» с подвеской",
+      "Сложный чокер с цепями",
+      "Сложное колье биколор",
+    ],
+  },
+  {
+    title: "Цена, стиль и развитие",
+    items: [
+      "Ценообразование украшения",
+      "Как сочетать украшения с одеждой?",
+      "Как фотографировать украшения?",
+      "Где брать вдохновение? Как создать свою первую капсулу?",
+    ],
+    vipItems: [
+      "Как упаковать социальные сети?",
+      "Как провести свой первый МК?",
+      "Как начать сотрудничество с бьюти-салонами и шоурумами?",
+    ],
+  },
+];
+
+/* =========================================================
+   ЛОГИКА САЙТА
+   1. Помощники
+   2. Программа обучения
+   3. Всплывающие окна и кнопки покупки
+   4. Галерея
+   5. Мобильное меню
+   6. Появление блоков при прокрутке
+   Тексты и ссылки лежат в data.js
+   ========================================================= */
+
+/* ---------- 1. Помощники ---------- */
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+/* ---------- 2. Программа обучения ---------- */
+
+// plan: "self", "vip" или "page" (блок на странице)
+function renderModule(module, index, plan) {
+  const head = `<span class="num">Модуль ${index + 1}</span><span>${module.title}</span>`;
+  if (!module.items) return `<div class="acc plain">${head}</div>`;
+
+  const items = module.items.map((text) => `<li>${text}</li>`);
+
+  if (module.vipItems && plan !== "self") {
+    const mark = plan === "page" ? " <em>тариф «ВИП»</em>" : "";
+    items.push(...module.vipItems.map((text) => `<li>${text}${mark}</li>`));
+  }
+
+  const list = module.gems
+    ? `<ul class="gems">${items.join("")}</ul>`
+    : `<ol>${items.join("")}</ol>`;
+  const open = plan === "page" && index === 1 ? "open" : "";
+
+  return `<details class="acc" ${open}><summary>${head}</summary>${list}</details>`;
+}
+
+const renderProgram = (plan) =>
+  PROGRAM.map((module, index) => renderModule(module, index, plan)).join("");
+
+$("#program-list").innerHTML = renderProgram("page");
+
+const programModal = $("#program-modal");
+
+$$("[data-program]").forEach((button) => {
+  button.onclick = () => {
+    const plan = button.dataset.program;
+    const name = plan === "vip" ? "ВИП" : "Самостоятельный";
+
+    $("#p-title").textContent = `Программа тарифа «${name}»`;
+    $("#p-body").innerHTML = renderProgram(plan);
+    programModal.showModal();
+    programModal.scrollTop = 0;
+  };
+});
+
+/* ---------- 3. Всплывающие окна и кнопки покупки ---------- */
+function showText(key) {
+  const [title, text] = TEXTS[key];
+  $("#m-title").textContent = title;
+  $("#m-text").textContent = text;
+  $("#modal").showModal();
+}
+
+// Если ссылка есть — переходим, если нет — показываем окно
+$$("[data-buy]").forEach((button) => {
+  button.onclick = () => {
+    const key = button.dataset.buy;
+    if (LINKS[key]) location.assign(LINKS[key]);
+    else showText(key);
+  };
+});
+
+$$("[data-doc]").forEach((button) => {
+  button.onclick = () => showText(button.dataset.doc);
+});
+
+// Закрытие: по кнопке и по клику на фон
+$$("[data-close]").forEach((button) => {
+  button.onclick = () => button.closest("dialog").close();
+});
+
+$$("dialog").forEach((dialog) => {
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+});
+
+/* ---------- 4. Галерея ---------- */
+const lightbox = $("#lightbox");
+const photos = $$(".shot img");
+let current = 0;
+
+function showPhoto(index) {
+  current = (index + photos.length) % photos.length;
+  $("#big").src = photos[current].src;
+  $("#big").alt = photos[current].alt;
+  if (!lightbox.open) lightbox.showModal();
+}
+
+photos.forEach((photo, index) => {
+  photo.parentElement.onclick = () => showPhoto(index);
+});
+
+$$("[data-step]").forEach((button) => {
+  button.onclick = () => showPhoto(current + Number(button.dataset.step));
+});
+
+lightbox.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") showPhoto(current - 1);
+  if (event.key === "ArrowRight") showPhoto(current + 1);
+});
+
+/* ---------- 5. Мобильное меню ---------- */
+const nav = $("#nav");
+const burger = $("#burger");
+
+function toggleMenu(isOpen) {
+  nav.classList.toggle("open", isOpen);
+  burger.setAttribute("aria-expanded", isOpen);
+}
+
+burger.onclick = () => toggleMenu(!nav.classList.contains("open"));
+
+$$("#nav a").forEach((link) => {
+  link.addEventListener("click", () => toggleMenu(false));
+});
+
+/* ---------- 6. Появление блоков при прокрутке ---------- */
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.08 },
+  );
+
+  document.documentElement.classList.add("js");
+  $$(".reveal").forEach((element) => observer.observe(element));
+}
+</script>
+
+</body></html>
