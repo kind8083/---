@@ -9,6 +9,7 @@
     body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
     img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
     </style>
+    <link rel="icon" href="img/favicon-512.png" type="image/png">
     </head>
     <body>
 <title>ЭЛЛАТ — обучение созданию украшений</title>
@@ -27,7 +28,7 @@
    6. Об обучении и результаты
    7. Программа (аккордеоны)
    8. Тарифы и цены
-   9. Бокс и автор
+   9. Бокс и автор (текст автора)
    10. Галерея
    11. Отзывы
    12. Финальный призыв и подвал
@@ -525,7 +526,7 @@ nav a:hover {
   font: 400 clamp(38px, 5vw, 52px) / 1.1 var(--display);
 }
 
-/* ---------- 9. Бокс и автор ---------- */
+/* ---------- 9. Бокс и автор (текст автора) ---------- */
 #box .price {
   margin-bottom: 12px;
 }
@@ -538,11 +539,6 @@ nav a:hover {
   margin-bottom: 26px;
 }
 
-dt {
-  font: 400 19px var(--display);
-  margin-top: 18px;
-}
-
 .todo {
   border: 1px dashed var(--gold);
   border-radius: 8px;
@@ -551,9 +547,44 @@ dt {
   opacity: 0.85;
 }
 
-dd.todo {
-  margin-top: 6px;
-  padding: 10px 14px;
+.author-text p {
+  max-width: 56ch;
+  margin-bottom: 16px;
+}
+
+.author-text .sign {
+  margin: 0 0 6px;
+}
+
+.author-text h2 {
+  margin-bottom: 20px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 10px 16px;
+  list-style: none;
+  margin: 24px 0;
+  padding: 18px 0;
+  border-block: 1px solid var(--beige);
+}
+
+.facts li {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.facts strong {
+  display: block;
+  font: 400 34px/1.1 var(--display);
+  color: var(--choco);
+}
+
+/* Галерея теперь идёт сразу после бокса: не удваиваем отступ */
+#box + #gallery {
+  padding-top: 0;
 }
 
 /* ---------- 10. Галерея ---------- */
@@ -901,9 +932,8 @@ dialog p {
             <use href="#logo-word" /></svg
         ></a>
         <nav id="nav">
-          <a href="#about">Об обучении</a><a href="#program">Программа</a
-          ><a href="#tariffs">Тарифы</a><a href="#box">Бокс</a><a href="#author">Автор</a
-          ><a href="#faq">Вопросы</a>
+          <a href="#author">Автор</a><a href="#about">Об обучении</a><a href="#program">Программа</a
+          ><a href="#tariffs">Тарифы</a><a href="#box">Бокс</a><a href="#faq">Вопросы</a>
         </nav>
         <a class="btn small" href="#tariffs">Выбрать тариф</a>
         <button
@@ -922,7 +952,7 @@ dialog p {
       <section id="hero" class="hero">
         <div class="wrap split">
           <div>
-            <p class="sign">Авторское обучение от Эльвиры Латыйповой</p>
+            <p class="sign">Автор курса Эльвира Латыйпова</p>
             <h1>Научись создавать украшения с нуля</h1>
             <p class="lead">
               От первого украшения до собственного творческого бизнеса. Освой создание украшений,
@@ -939,7 +969,42 @@ dialog p {
         </div>
       </section>
 
-      <!-- ==================== 2. ОБ ОБУЧЕНИИ ==================== -->
+      <!-- ==================== 2. ОБ АВТОРЕ ==================== -->
+      <section id="author" class="tint">
+        <div class="wrap split">
+          <figure class="arch reveal">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMTAwMCIgdmlld0JveD0iMCAwIDgwMCAxMDAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YzZWFkZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzY2NiOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjEwMDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAwLjAgNDYwLjApIHNjYWxlKDEuMzMzMzMzMzMzMzMzMzMzMykiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSI0MDAuMCIgeT0iNjA2LjY2NjY2NjY2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjM0LjY2NjY2NjY2NjY2NjY2NCIgZmlsbD0iIzZiNGEzYyI+0KTQvtGC0L4g0K3Qu9GM0LLQuNGA0Ys8L3RleHQ+PC9zdmc+" alt="Эльвира Латыйпова" loading="lazy" />
+          </figure>
+          <div class="author-text reveal">
+            <p class="sign">Твой наставник — Эльвира Латыйпова</p>
+            <h2>Приветствую тебя, моя дорогая!</h2>
+            <p>
+              Я — Латыйпова Эльвира, создатель бренда украшений Ellat. Уже более 5 лет я помогаю
+              женщинам становиться увереннее в себе с помощью уникальных украшений ручной работы.
+            </p>
+            <ul class="facts">
+              <li><strong>5+</strong> лет с украшениями</li>
+              <li><strong>50+</strong> мастер-классов</li>
+              <li><strong>270</strong> участниц</li>
+            </ul>
+            <p>
+              За 1,5 года я провела более 50 тематических мастер-классов, осчастливив 270 участниц,
+              даря им радость и удовольствие после тяжёлых будней. Имея 2 высших образования, я нашла
+              своё призвание в декретном отпуске и постоянно развиваюсь в любимом деле.
+            </p>
+            <p>
+              Сейчас я также обучаю созданию украшений с нуля — мои ученицы создают свои бренды и
+              открывают островки в торговых центрах.
+            </p>
+            <p>
+              Если ты хочешь украшения не как у всех, или мечтаешь создавать уникальные украшения
+              сама, пиши мне — с удовольствием помогу!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. ОБ ОБУЧЕНИИ ==================== -->
       <section id="about">
         <div class="wrap split">
           <div class="collage reveal">
@@ -967,7 +1032,7 @@ dialog p {
         </div>
       </section>
 
-      <!-- ==================== 3. ЧТО ТЫ ПОЛУЧИШЬ ==================== -->
+      <!-- ==================== 4. ЧТО ТЫ ПОЛУЧИШЬ ==================== -->
       <section class="tint">
         <div class="wrap">
           <h2 class="center">Что ты получишь после обучения?</h2>
@@ -1012,7 +1077,7 @@ dialog p {
         </div>
       </section>
 
-      <!-- ==================== 4. ПРОГРАММА ==================== -->
+      <!-- ==================== 5. ПРОГРАММА ==================== -->
       <section id="program">
         <div class="wrap narrow">
           <h2 class="center">5 модулей — от нуля до собственных украшений</h2>
@@ -1021,7 +1086,7 @@ dialog p {
         </div>
       </section>
 
-      <!-- ==================== 5. ТАРИФЫ ==================== -->
+      <!-- ==================== 6. ТАРИФЫ ==================== -->
       <section id="tariffs" class="tint">
         <div class="wrap">
           <h2 class="center">Тарифы обучения</h2>
@@ -1086,7 +1151,7 @@ dialog p {
         </div>
       </section>
 
-      <!-- ==================== 6. БОКС ==================== -->
+      <!-- ==================== 7. БОКС ==================== -->
       <section id="box">
         <div class="wrap split">
           <figure class="reveal">
@@ -1106,30 +1171,6 @@ dialog p {
             <p class="price"><strong>9 999 ₽</strong></p>
             <p class="warn">Бокс приобретается отдельно от стоимости курса</p>
             <button class="btn" type="button" data-buy="box">Узнать о наборе</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 7. ОБ АВТОРЕ (замените тексты в рамках) ==================== -->
-      <section id="author" class="tint">
-        <div class="wrap split">
-          <figure class="arch reveal">
-            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMTAwMCIgdmlld0JveD0iMCAwIDgwMCAxMDAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YzZWFkZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzY2NiOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjEwMDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAwLjAgNDYwLjApIHNjYWxlKDEuMzMzMzMzMzMzMzMzMzMzMykiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSI0MDAuMCIgeT0iNjA2LjY2NjY2NjY2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjM0LjY2NjY2NjY2NjY2NjY2NCIgZmlsbD0iIzZiNGEzYyI+0KTQvtGC0L4g0K3Qu9GM0LLQuNGA0Ys8L3RleHQ+PC9zdmc+" alt="Эльвира Латыйпова" loading="lazy" />
-          </figure>
-          <div class="reveal">
-            <h2>Твой наставник — Эльвира Латыйпова</h2>
-            <dl>
-              <dt>История</dt>
-              <dd class="todo">Как Эльвира пришла к созданию украшений.</dd>
-              <dt>Опыт</dt>
-              <dd class="todo">Сколько лет в деле, чем занимается.</dd>
-              <dt>Достижения</dt>
-              <dd class="todo">Только подтверждённые факты.</dd>
-              <dt>Подход к обучению</dt>
-              <dd class="todo">Как проходят уроки и работа с ученицами.</dd>
-              <dt>Личная философия</dt>
-              <dd class="todo">Что для Эльвиры главное в украшениях.</dd>
-            </dl>
           </div>
         </div>
       </section>
@@ -1620,5 +1661,5 @@ if ("IntersectionObserver" in window) {
   $$(".reveal").forEach((element) => observer.observe(element));
 }
 </script>
-
-</body></html>
+</body>
+</html>
