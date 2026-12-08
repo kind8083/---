@@ -15,7 +15,7 @@
 <title>ЭЛЛАТ — обучение созданию украшений</title>
 <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Tenor+Sans&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Tenor+Sans&family=Playfair+Display&display=swap"
     />
 <style>
 /* =========================================================
@@ -206,64 +206,157 @@ h3 {
 .top .wrap {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  gap: 14px;
   height: 70px;
 }
 
-.logo {
-  margin-right: auto;
-}
-
-.logo {
-  color: var(--ink);
-}
-
-.word {
-  display: block;
-  height: 34px;
-  width: 104px;
-}
-
 nav {
+  position: relative;
   display: flex;
-  gap: 22px;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  padding-block: 6px;
+  scrollbar-width: none;
+}
+
+nav::-webkit-scrollbar {
+  display: none;
 }
 
 nav a {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--beige);
+  border-radius: 99px;
+  background: var(--white);
   color: var(--ink);
   text-decoration: none;
   font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s;
 }
 
 nav a:hover {
-  color: var(--gold);
+  border-color: var(--gold);
 }
 
-#burger {
-  display: none;
-  background: none;
-  border: 0;
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
+/* кнопка раздела, который сейчас на экране */
+nav a.active {
+  background: var(--choco);
+  border-color: var(--choco);
+  color: var(--white);
 }
 
-#burger i {
-  display: block;
-  width: 22px;
-  height: 1px;
-  background: var(--ink);
-  margin: 7px auto;
+.top .btn {
+  flex: none;
 }
 
 /* ---------- 5. Первый экран ---------- */
 .hero {
-  background: linear-gradient(160deg, var(--blush) 55%, var(--milk));
-  padding-block: clamp(40px, 6vw, 80px);
+  background: #fbfaf6;
+  padding-block: clamp(36px, 6vw, 72px) clamp(60px, 8vw, 100px);
+  overflow: hidden;
 }
 
-.hero .split {
-  grid-template-columns: 1.2fr 0.8fr;
+.brand {
+  font: 400 clamp(54px, 13vw, 112px) / 1.1 "Playfair Display", Georgia, serif;
+  letter-spacing: 0.06em;
+  color: #46424a;
+}
+
+.brand-sub {
+  font-size: clamp(8px, 2.5vw, 16px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-top: 6px;
+}
+
+.vine {
+  display: block;
+  width: min(600px, 100%);
+  height: auto;
+  margin: 18px auto 0;
+  fill: none;
+  stroke: #6d6764;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Роза и листья: заливка прячет линии под лепестком, .h — тонкая штриховка */
+.vine .f {
+  fill: #fbfaf6;
+}
+
+.vine .h {
+  stroke-width: 0.5;
+}
+
+.vine path,
+.vine ellipse {
+  vector-effect: non-scaling-stroke;
+}
+
+.portrait {
+  position: relative;
+  width: min(440px, 90%);
+  margin: clamp(36px, 7vw, 60px) auto 44px;
+}
+
+.portrait img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 999px 999px 24px 24px;
+  box-shadow: var(--shadow);
+  background: var(--beige);
+}
+
+.pearl {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 33% 28%, #fff 0 12%, #ece8e5 38%, #bdb5b3 72%, #e4dcda);
+  box-shadow: 0 8px 16px rgba(78, 52, 44, 0.2);
+  animation: float 6s ease-in-out infinite;
+}
+
+.p1 {
+  width: 58px;
+  height: 58px;
+  top: -30px;
+  right: 14%;
+  filter: blur(2px);
+}
+
+.p2 {
+  width: 44px;
+  height: 44px;
+  top: 24%;
+  left: -18px;
+  animation-delay: -2s;
+}
+
+.p3 {
+  width: 26px;
+  height: 26px;
+  top: 50%;
+  right: -18px;
+  animation-delay: -4s;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .sign {
@@ -275,6 +368,7 @@ nav a:hover {
 .actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
 }
 
@@ -818,27 +912,12 @@ dialog p {
 
 /* ---------- 15. Планшеты и телефоны ---------- */
 @media (max-width: 1000px) {
-  #burger {
-    display: block;
+  .top .btn {
+    display: none;
   }
   nav {
-    display: none;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 70px;
-    flex-direction: column;
-    gap: 0;
-    background: var(--blush);
-    padding: 8px 20px 20px;
-    box-shadow: var(--shadow);
-  }
-  nav.open {
-    display: flex;
-  }
-  nav a {
-    padding: 12px 0;
-    font-size: 16px;
+    margin-inline: -20px;
+    padding-inline: 20px;
   }
   .grid3 {
     grid-template-columns: 1fr 1fr;
@@ -846,7 +925,6 @@ dialog p {
 }
 @media (max-width: 760px) {
   .split,
-  .hero .split,
   .plans {
     grid-template-columns: 1fr;
   }
@@ -867,9 +945,6 @@ dialog p {
     grid-template-columns: 1fr 1fr;
     grid-auto-rows: 170px;
   }
-  .top .btn {
-    display: none;
-  }
   .actions .btn {
     width: 100%;
   }
@@ -883,6 +958,7 @@ dialog p {
   }
   * {
     transition: none !important;
+    animation: none !important;
   }
   .js .reveal {
     opacity: 1;
@@ -927,45 +1003,45 @@ dialog p {
     <!-- ==================== ШАПКА ==================== -->
     <header class="top">
       <div class="wrap">
-        <a class="logo" href="#hero"
-          ><svg class="word" viewBox="272 238 620 202" role="img" aria-label="ЭЛЛАТ">
-            <use href="#logo-word" /></svg
-        ></a>
         <nav id="nav">
           <a href="#author">Автор</a><a href="#about">Об обучении</a><a href="#program">Программа</a
           ><a href="#tariffs">Тарифы</a><a href="#box">Бокс</a><a href="#faq">Вопросы</a>
         </nav>
         <a class="btn small" href="#tariffs">Выбрать тариф</a>
-        <button
-          id="burger"
-          type="button"
-          aria-label="Меню"
-          aria-expanded="false"
-          aria-controls="nav"
-        >
-          <i></i><i></i>
-        </button>
       </div>
     </header>
     <main>
       <!-- ==================== 1. ПЕРВЫЙ ЭКРАН ==================== -->
       <section id="hero" class="hero">
-        <div class="wrap split">
-          <div>
-            <p class="sign">Автор курса Эльвира Латыйпова</p>
-            <h1>Научись создавать украшения с нуля</h1>
-            <p class="lead">
-              От первого украшения до собственного творческого бизнеса. Освой создание украшений,
-              найди свой стиль и открой новые возможности вместе с Эльвирой Латыйповой.
-            </p>
-            <div class="actions">
-              <a class="btn" href="#tariffs">Выбрать тариф</a
-              ><a class="btn ghost" href="#about">Подробнее об обучении</a>
-            </div>
+        <div class="wrap center">
+          <!-- Название и подпись -->
+          <p class="brand">ЭЛЛАТ</p>
+          <p class="brand-sub">Обучение • Украшения • Мастер-классы</p>
+
+          <!-- Цветочный узор -->
+          <svg class="vine" viewBox="0 0 600 104" aria-hidden="true">
+            <g id="vine-half"><path d="M272 52C245 66 220 36 184 46S118 66 84 50S30 44 4 56"/><path class="h" d="M232 51c-4-22-33-20-28-5c3 8 15 5 11-3M126 55c-3 20-30 20-27 6c3-8 14-7 11 1M62 46c-3-14-22-12-18-2"/><path d="M210 45q-4-14-16-18M158 52q-8 10-20 12"/><g transform="translate(195 28) rotate(-152) scale(1)"><path class="f" d="M0 0C3-9 15-9 21-1C16 8 4 9 0 0Z"/><path d="M5-6C12-4 15 0 20-1M6 6C10 2 13-1 14-3"/><path class="f" d="M0 0C5-6 10-6 14-8C9-2 7-1 0 0ZM0 0C5 5 10 6 15 8C10 2 6 0 0 0Z"/></g><g transform="translate(139 64) rotate(163) scale(0.85)"><path class="f" d="M0 0C3-9 15-9 21-1C16 8 4 9 0 0Z"/><path d="M5-6C12-4 15 0 20-1M6 6C10 2 13-1 14-3"/><path class="f" d="M0 0C5-6 10-6 14-8C9-2 7-1 0 0ZM0 0C5 5 10 6 15 8C10 2 6 0 0 0Z"/></g><g transform="translate(192 47) rotate(38) scale(0.85)"><path class="f" d="M0.0 0.0 1.9 -4.0 3.7 -4.8 5.0 -6.5 6.8 -7.8 8.1 -8.1 9.9 -9.7 11.2 -8.9 13.0 -10.6 14.3 -9.0 16.1 -10.7 17.3 -8.4 19.1 -10.1 20.4 -7.3 22.2 -8.8 23.5 -5.8 25.3 -7.0 26.6 -4.0 28.4 -4.9 29.7 -2.1 31.5 -2.5 35.0 0.0 31.5 2.5 29.7 2.1 28.4 4.9 26.6 4.0 25.3 7.0 23.5 5.8 22.2 8.8 20.4 7.3 19.1 10.1 17.3 8.4 16.1 10.7 14.3 9.0 13.0 10.6 11.2 8.9 9.9 9.7 8.1 8.1 6.8 7.8 5.0 6.5 3.7 4.8 1.9 4.0Z"/><path d="M-4 0Q16 1.5 31 0"/><path class="h" d="M6 0q4 -2 7 -6M6 0q4 2 7 6M12 0q4 -2 7 -7M12 0q4 2 7 7M18 0q4 -2 7 -6M18 0q4 2 7 6M24 0q4 -2 7 -4M24 0q4 2 7 4"/></g><g transform="translate(160 51) rotate(-137) scale(0.95)"><path class="f" d="M0.0 0.0 1.9 -4.0 3.7 -4.8 5.0 -6.5 6.8 -7.8 8.1 -8.1 9.9 -9.7 11.2 -8.9 13.0 -10.6 14.3 -9.0 16.1 -10.7 17.3 -8.4 19.1 -10.1 20.4 -7.3 22.2 -8.8 23.5 -5.8 25.3 -7.0 26.6 -4.0 28.4 -4.9 29.7 -2.1 31.5 -2.5 35.0 0.0 31.5 2.5 29.7 2.1 28.4 4.9 26.6 4.0 25.3 7.0 23.5 5.8 22.2 8.8 20.4 7.3 19.1 10.1 17.3 8.4 16.1 10.7 14.3 9.0 13.0 10.6 11.2 8.9 9.9 9.7 8.1 8.1 6.8 7.8 5.0 6.5 3.7 4.8 1.9 4.0Z"/><path d="M-4 0Q16 1.5 31 0"/><path class="h" d="M6 0q4 -2 7 -6M6 0q4 2 7 6M12 0q4 -2 7 -7M12 0q4 2 7 7M18 0q4 -2 7 -6M18 0q4 2 7 6M24 0q4 -2 7 -4M24 0q4 2 7 4"/></g><g transform="translate(110 57) rotate(-38) scale(0.9)"><path class="f" d="M0.0 0.0 1.9 -4.0 3.7 -4.8 5.0 -6.5 6.8 -7.8 8.1 -8.1 9.9 -9.7 11.2 -8.9 13.0 -10.6 14.3 -9.0 16.1 -10.7 17.3 -8.4 19.1 -10.1 20.4 -7.3 22.2 -8.8 23.5 -5.8 25.3 -7.0 26.6 -4.0 28.4 -4.9 29.7 -2.1 31.5 -2.5 35.0 0.0 31.5 2.5 29.7 2.1 28.4 4.9 26.6 4.0 25.3 7.0 23.5 5.8 22.2 8.8 20.4 7.3 19.1 10.1 17.3 8.4 16.1 10.7 14.3 9.0 13.0 10.6 11.2 8.9 9.9 9.7 8.1 8.1 6.8 7.8 5.0 6.5 3.7 4.8 1.9 4.0Z"/><path d="M-4 0Q16 1.5 31 0"/><path class="h" d="M6 0q4 -2 7 -6M6 0q4 2 7 6M12 0q4 -2 7 -7M12 0q4 2 7 7M18 0q4 -2 7 -6M18 0q4 2 7 6M24 0q4 -2 7 -4M24 0q4 2 7 4"/></g><g transform="translate(92 53) rotate(148) scale(0.8)"><path class="f" d="M0.0 0.0 1.9 -4.0 3.7 -4.8 5.0 -6.5 6.8 -7.8 8.1 -8.1 9.9 -9.7 11.2 -8.9 13.0 -10.6 14.3 -9.0 16.1 -10.7 17.3 -8.4 19.1 -10.1 20.4 -7.3 22.2 -8.8 23.5 -5.8 25.3 -7.0 26.6 -4.0 28.4 -4.9 29.7 -2.1 31.5 -2.5 35.0 0.0 31.5 2.5 29.7 2.1 28.4 4.9 26.6 4.0 25.3 7.0 23.5 5.8 22.2 8.8 20.4 7.3 19.1 10.1 17.3 8.4 16.1 10.7 14.3 9.0 13.0 10.6 11.2 8.9 9.9 9.7 8.1 8.1 6.8 7.8 5.0 6.5 3.7 4.8 1.9 4.0Z"/><path d="M-4 0Q16 1.5 31 0"/><path class="h" d="M6 0q4 -2 7 -6M6 0q4 2 7 6M12 0q4 -2 7 -7M12 0q4 2 7 7M18 0q4 -2 7 -6M18 0q4 2 7 6M24 0q4 -2 7 -4M24 0q4 2 7 4"/></g><g transform="translate(58 46) rotate(-150) scale(0.65)"><path class="f" d="M0.0 0.0 1.9 -4.0 3.7 -4.8 5.0 -6.5 6.8 -7.8 8.1 -8.1 9.9 -9.7 11.2 -8.9 13.0 -10.6 14.3 -9.0 16.1 -10.7 17.3 -8.4 19.1 -10.1 20.4 -7.3 22.2 -8.8 23.5 -5.8 25.3 -7.0 26.6 -4.0 28.4 -4.9 29.7 -2.1 31.5 -2.5 35.0 0.0 31.5 2.5 29.7 2.1 28.4 4.9 26.6 4.0 25.3 7.0 23.5 5.8 22.2 8.8 20.4 7.3 19.1 10.1 17.3 8.4 16.1 10.7 14.3 9.0 13.0 10.6 11.2 8.9 9.9 9.7 8.1 8.1 6.8 7.8 5.0 6.5 3.7 4.8 1.9 4.0Z"/><path d="M-4 0Q16 1.5 31 0"/><path class="h" d="M6 0q4 -2 7 -6M6 0q4 2 7 6M12 0q4 -2 7 -7M12 0q4 2 7 7M18 0q4 -2 7 -6M18 0q4 2 7 6M24 0q4 -2 7 -4M24 0q4 2 7 4"/></g><g transform="translate(46 47) rotate(32) scale(0.6)"><path class="f" d="M0.0 0.0 1.9 -4.0 3.7 -4.8 5.0 -6.5 6.8 -7.8 8.1 -8.1 9.9 -9.7 11.2 -8.9 13.0 -10.6 14.3 -9.0 16.1 -10.7 17.3 -8.4 19.1 -10.1 20.4 -7.3 22.2 -8.8 23.5 -5.8 25.3 -7.0 26.6 -4.0 28.4 -4.9 29.7 -2.1 31.5 -2.5 35.0 0.0 31.5 2.5 29.7 2.1 28.4 4.9 26.6 4.0 25.3 7.0 23.5 5.8 22.2 8.8 20.4 7.3 19.1 10.1 17.3 8.4 16.1 10.7 14.3 9.0 13.0 10.6 11.2 8.9 9.9 9.7 8.1 8.1 6.8 7.8 5.0 6.5 3.7 4.8 1.9 4.0Z"/><path d="M-4 0Q16 1.5 31 0"/><path class="h" d="M6 0q4 -2 7 -6M6 0q4 2 7 6M12 0q4 -2 7 -7M12 0q4 2 7 7M18 0q4 -2 7 -6M18 0q4 2 7 6M24 0q4 -2 7 -4M24 0q4 2 7 4"/></g><g transform="translate(20 52) rotate(-30) scale(0.4)"><path class="f" d="M0.0 0.0 1.9 -4.0 3.7 -4.8 5.0 -6.5 6.8 -7.8 8.1 -8.1 9.9 -9.7 11.2 -8.9 13.0 -10.6 14.3 -9.0 16.1 -10.7 17.3 -8.4 19.1 -10.1 20.4 -7.3 22.2 -8.8 23.5 -5.8 25.3 -7.0 26.6 -4.0 28.4 -4.9 29.7 -2.1 31.5 -2.5 35.0 0.0 31.5 2.5 29.7 2.1 28.4 4.9 26.6 4.0 25.3 7.0 23.5 5.8 22.2 8.8 20.4 7.3 19.1 10.1 17.3 8.4 16.1 10.7 14.3 9.0 13.0 10.6 11.2 8.9 9.9 9.7 8.1 8.1 6.8 7.8 5.0 6.5 3.7 4.8 1.9 4.0Z"/><path d="M-4 0Q16 1.5 31 0"/><path class="h" d="M6 0q4 -2 7 -6M6 0q4 2 7 6M12 0q4 -2 7 -7M12 0q4 2 7 7M18 0q4 -2 7 -6M18 0q4 2 7 6M24 0q4 -2 7 -4M24 0q4 2 7 4"/></g><g transform="translate(280 50) rotate(157) scale(1.45)"><path class="f" d="M0.0 0.0 1.9 -4.0 3.7 -4.8 5.0 -6.5 6.8 -7.8 8.1 -8.1 9.9 -9.7 11.2 -8.9 13.0 -10.6 14.3 -9.0 16.1 -10.7 17.3 -8.4 19.1 -10.1 20.4 -7.3 22.2 -8.8 23.5 -5.8 25.3 -7.0 26.6 -4.0 28.4 -4.9 29.7 -2.1 31.5 -2.5 35.0 0.0 31.5 2.5 29.7 2.1 28.4 4.9 26.6 4.0 25.3 7.0 23.5 5.8 22.2 8.8 20.4 7.3 19.1 10.1 17.3 8.4 16.1 10.7 14.3 9.0 13.0 10.6 11.2 8.9 9.9 9.7 8.1 8.1 6.8 7.8 5.0 6.5 3.7 4.8 1.9 4.0Z"/><path d="M-4 0Q16 1.5 31 0"/><path class="h" d="M6 0q4 -2 7 -6M6 0q4 2 7 6M12 0q4 -2 7 -7M12 0q4 2 7 7M18 0q4 -2 7 -6M18 0q4 2 7 6M24 0q4 -2 7 -4M24 0q4 2 7 4"/></g><g transform="translate(276 44) rotate(-157) scale(1.2)"><path class="f" d="M0.0 0.0 1.9 -4.0 3.7 -4.8 5.0 -6.5 6.8 -7.8 8.1 -8.1 9.9 -9.7 11.2 -8.9 13.0 -10.6 14.3 -9.0 16.1 -10.7 17.3 -8.4 19.1 -10.1 20.4 -7.3 22.2 -8.8 23.5 -5.8 25.3 -7.0 26.6 -4.0 28.4 -4.9 29.7 -2.1 31.5 -2.5 35.0 0.0 31.5 2.5 29.7 2.1 28.4 4.9 26.6 4.0 25.3 7.0 23.5 5.8 22.2 8.8 20.4 7.3 19.1 10.1 17.3 8.4 16.1 10.7 14.3 9.0 13.0 10.6 11.2 8.9 9.9 9.7 8.1 8.1 6.8 7.8 5.0 6.5 3.7 4.8 1.9 4.0Z"/><path d="M-4 0Q16 1.5 31 0"/><path class="h" d="M6 0q4 -2 7 -6M6 0q4 2 7 6M12 0q4 -2 7 -7M12 0q4 2 7 7M18 0q4 -2 7 -6M18 0q4 2 7 6M24 0q4 -2 7 -4M24 0q4 2 7 4"/></g></g>
+            <use href="#vine-half" transform="translate(600 0) scale(-1 1)" />
+            <g transform="translate(300 51) scale(1.35)"><path class="f" d="M3.6 0.6C12.8 -9.7 24.4 -14.2 28.6 -8.0C33.9 -2.8 32.3 3.7 29.5 5.1C31.6 10.3 28.0 15.7 21.7 17.1C15.2 21.1 7.4 13.2 3.6 0.6Z"/><path class="h" d="M6.2 -0.0Q11.4 -2.5 14.8 -4.0M6.2 0.3Q11.7 -0.8 20.6 -2.4M6.1 0.7Q11.7 0.9 15.5 0.4M6.1 1.1Q11.4 2.6 20.4 3.5M6.0 1.4Q10.7 4.2 14.5 4.8M5.9 1.8Q9.7 5.7 17.8 9.1M5.7 2.1Q8.5 7.0 11.8 8.7"/><path class="h" d="M25.7 -6.2Q29.8 5.2 20.6 14.1"/><path class="f" d="M1.2 3.0C16.2 4.6 26.5 11.1 22.3 17.3C19.8 23.9 12.4 25.9 9.6 24.5C5.4 28.7 -1.8 28.8 -6.3 24.7C-13.6 21.9 -9.6 12.1 1.2 3.0Z"/><path class="h" d="M3.1 4.6Q8.2 7.3 11.4 9.0M2.7 4.8Q6.7 8.4 12.8 14.1M2.4 4.9Q4.9 9.2 7.3 11.7M2.0 5.1Q3.1 9.8 6.6 16.9M1.6 5.2Q1.1 10.1 2.4 13.2M1.2 5.2Q-0.9 10.1 -0.3 17.9M0.7 5.3Q-2.8 9.8 -2.8 13.1"/><path class="h" d="M19.1 16.0Q9.7 24.8 -3.9 22.4"/><path class="f" d="M-2.5 2.4C3.4 14.4 2.1 25.3 -6.3 25.3C-14.1 26.7 -19.9 22.2 -19.9 19.4C-26.2 18.4 -29.9 13.0 -28.1 7.7C-28.8 0.8 -17.0 -1.1 -2.5 2.4Z"/><path class="h" d="M-3.1 4.6Q-3.2 9.7 -3.3 13.0M-3.4 4.4Q-5.1 9.1 -7.8 16.5M-3.8 4.2Q-6.8 8.3 -8.2 11.3M-4.1 4.0Q-8.3 7.2 -13.8 13.4M-4.4 3.7Q-9.6 5.9 -12.1 8.4M-4.7 3.5Q-10.6 4.4 -18.1 8.7M-5.0 3.2Q-11.3 2.8 -14.6 4.5"/><path class="h" d="M-6.6 22.2Q-20.1 19.6 -24.5 8.3"/><path class="f" d="M-3.6 -0.6C-12.8 9.7 -24.4 14.2 -28.6 8.0C-33.9 2.8 -32.3 -3.7 -29.5 -5.1C-31.6 -10.3 -28.0 -15.7 -21.7 -17.1C-15.2 -21.1 -7.4 -13.2 -3.6 -0.6Z"/><path class="h" d="M-6.2 0.0Q-11.4 2.5 -14.8 4.0M-6.2 -0.3Q-11.7 0.8 -20.6 2.4M-6.1 -0.7Q-11.7 -0.9 -15.5 -0.4M-6.1 -1.1Q-11.4 -2.6 -20.4 -3.5M-6.0 -1.4Q-10.7 -4.2 -14.5 -4.8M-5.9 -1.8Q-9.7 -5.7 -17.8 -9.1M-5.7 -2.1Q-8.5 -7.0 -11.8 -8.7"/><path class="h" d="M-25.7 6.2Q-29.8 -5.2 -20.6 -14.1"/><path class="f" d="M-1.2 -3.0C-16.2 -4.6 -26.5 -11.1 -22.3 -17.3C-19.8 -23.9 -12.4 -25.9 -9.6 -24.5C-5.4 -28.7 1.8 -28.8 6.3 -24.7C13.6 -21.9 9.6 -12.1 -1.2 -3.0Z"/><path class="h" d="M-3.1 -4.6Q-8.2 -7.3 -11.4 -9.0M-2.7 -4.8Q-6.7 -8.4 -12.8 -14.1M-2.4 -4.9Q-4.9 -9.2 -7.3 -11.7M-2.0 -5.1Q-3.1 -9.8 -6.6 -16.9M-1.6 -5.2Q-1.1 -10.1 -2.4 -13.2M-1.2 -5.2Q0.9 -10.1 0.3 -17.9M-0.7 -5.3Q2.8 -9.8 2.8 -13.1"/><path class="h" d="M-19.1 -16.0Q-9.7 -24.8 3.9 -22.4"/><path class="f" d="M2.5 -2.4C-3.4 -14.4 -2.1 -25.3 6.3 -25.3C14.1 -26.7 19.9 -22.2 19.9 -19.4C26.2 -18.4 29.9 -13.0 28.1 -7.7C28.8 -0.8 17.0 1.1 2.5 -2.4Z"/><path class="h" d="M3.1 -4.6Q3.2 -9.7 3.3 -13.0M3.4 -4.4Q5.1 -9.1 7.8 -16.5M3.8 -4.2Q6.8 -8.3 8.2 -11.3M4.1 -4.0Q8.3 -7.2 13.8 -13.4M4.4 -3.7Q9.6 -5.9 12.1 -8.4M4.7 -3.5Q10.6 -4.4 18.1 -8.7M5.0 -3.2Q11.3 -2.8 14.6 -4.5"/><path class="h" d="M6.6 -22.2Q20.1 -19.6 24.5 -8.3"/><path class="f" d="M2.1 1.7C12.7 -3.1 22.6 -2.8 23.0 3.2C24.2 9.0 19.7 13.5 17.0 13.6C15.5 18.1 9.8 20.6 4.5 19.2C-2.1 19.1 -2.7 11.1 2.1 1.7Z"/><path class="h" d="M4.2 2.0Q8.9 1.8 11.8 1.7M4.0 2.3Q8.3 3.2 15.0 4.9M3.8 2.6Q7.4 4.5 10.2 5.4M3.5 2.8Q6.3 5.7 11.8 9.4M3.2 3.0Q4.9 6.6 7.0 8.4M3.0 3.2Q3.3 7.3 6.8 12.6M2.7 3.4Q1.6 7.7 2.8 10.0"/><path class="h" d="M20.2 3.7Q17.2 13.8 5.6 16.9"/><path class="f" d="M-1.2 2.2C7.3 9.4 10.1 17.6 3.6 19.8C-2.5 22.6 -8.8 20.3 -9.8 18.1C-15.2 18.3 -19.8 14.4 -19.8 9.7C-21.8 4.2 -13.1 1.2 -1.2 2.2Z"/><path class="h" d="M-1.0 4.0Q0.8 7.8 1.7 10.2M-1.3 4.0Q-1.0 7.8 -0.8 13.8M-1.7 3.9Q-2.7 7.5 -2.9 10.0M-2.0 3.7Q-4.3 6.9 -6.8 12.5M-2.4 3.6Q-5.8 6.1 -7.1 8.3M-2.7 3.4Q-7.0 5.0 -11.8 9.4M-3.0 3.2Q-8.0 3.7 -10.2 5.4"/><path class="h" d="M2.2 17.6Q-9.9 18.3 -16.9 9.8"/><path class="f" d="M-2.9 -0.3C-8.2 8.9 -16.3 13.7 -20.8 9.0C-25.8 4.9 -25.2 -1.0 -23.1 -2.4C-24.9 -6.8 -22.0 -11.8 -16.8 -13.2C-11.4 -16.5 -5.4 -10.3 -2.9 -0.3Z"/><path class="h" d="M-4.8 0.5Q-8.4 3.1 -10.8 4.6M-4.8 0.1Q-8.9 1.6 -15.5 3.6M-4.8 -0.2Q-9.1 0.1 -12.0 0.7M-4.8 -0.5Q-9.0 -1.4 -16.0 -1.7M-4.7 -0.8Q-8.5 -2.9 -11.4 -3.2M-4.6 -1.1Q-7.7 -4.2 -14.0 -6.7M-4.5 -1.4Q-6.6 -5.4 -9.2 -6.7"/><path class="h" d="M-18.8 7.3Q-23.3 -2.5 -16.1 -10.8"/><path class="f" d="M-0.6 -2.4C-12.4 -3.9 -20.2 -9.1 -16.4 -14.2C-13.4 -19.5 -6.7 -20.9 -4.5 -19.7C-0.2 -22.5 6.2 -21.6 9.5 -17.8C14.8 -14.4 9.8 -7.6 -0.6 -2.4Z"/><path class="h" d="M-2.0 -3.8Q-6.0 -5.9 -8.4 -7.4M-1.6 -3.9Q-4.5 -6.8 -8.8 -11.6M-1.3 -4.0Q-2.9 -7.4 -4.5 -9.6M-0.9 -4.1Q-1.2 -7.8 -3.1 -13.6M-0.6 -4.1Q0.6 -7.8 0.0 -10.3M-0.2 -4.1Q2.3 -7.6 3.1 -13.6M0.2 -4.1Q4.0 -7.1 4.5 -9.5"/><path class="h" d="M-13.8 -13.2Q-4.5 -19.9 7.0 -16.5"/><path class="f" d="M2.5 -1.2C0.5 -11.3 3.8 -19.3 10.7 -17.8C17.5 -17.0 21.0 -12.0 20.4 -9.7C24.8 -7.1 25.9 -1.6 22.7 2.2C20.5 7.6 11.5 5.6 2.5 -1.2Z"/><path class="h" d="M3.5 -2.8Q4.7 -6.7 5.6 -9.1M3.8 -2.5Q6.1 -5.8 10.1 -10.8M4.0 -2.3Q7.3 -4.7 9.2 -6.7M4.2 -2.0Q8.2 -3.4 14.1 -6.7M4.4 -1.7Q8.8 -2.0 11.4 -3.2M4.5 -1.4Q9.1 -0.5 16.0 -1.6M4.6 -1.1Q9.0 1.1 12.0 0.8"/><path class="h" d="M10.3 -15.4Q20.6 -9.8 20.4 0.6"/><path class="f" d="M2.1 0.2C5.4 -6.9 11.0 -10.7 14.7 -7.3C18.6 -4.3 18.4 0.3 16.9 1.5C18.2 4.8 16.0 8.7 12.1 9.8C7.9 12.2 3.7 7.6 2.1 0.2Z"/><path class="h" d="M3.5 -0.4Q6.0 -2.5 7.6 -3.7M3.5 -0.1Q6.6 -0.9 11.5 -2.1M3.5 0.3Q6.6 0.9 8.7 0.8M3.4 0.7Q5.9 2.6 10.8 4.0M3.3 1.0Q4.7 4.0 6.6 5.0"/><path class="h" d="M13.4 -5.9Q17.1 1.5 11.6 8.0"/><path class="f" d="M0.4 1.8C9.2 2.3 15.2 5.7 12.7 9.7C10.5 13.9 5.4 15.1 3.6 14.3C0.3 16.4 -4.6 15.8 -7.2 12.9C-11.1 10.2 -7.3 5.4 0.4 1.8Z"/><path class="h" d="M1.6 2.7Q4.6 4.1 6.5 5.1M1.2 2.8Q3.0 5.1 5.9 8.7M0.7 2.9Q1.0 5.7 1.9 7.4M0.3 3.0Q-1.0 5.7 -1.1 10.0M-0.1 3.0Q-3.0 5.1 -3.4 6.9"/><path class="h" d="M10.7 9.1Q3.6 14.4 -5.3 12.0"/><path class="f" d="M-1.8 0.9C0.3 8.3 -1.6 14.2 -6.9 13.4C-12.1 12.9 -15.1 9.1 -14.7 7.4C-18.0 5.3 -18.9 1.1 -16.5 -1.9C-14.7 -5.9 -8.2 -4.3 -1.8 0.9Z"/><path class="h" d="M-2.5 2.1Q-3.1 5.1 -3.6 6.9M-2.8 1.8Q-4.7 4.0 -7.8 7.5M-3.0 1.5Q-5.9 2.6 -7.6 3.8M-3.2 1.2Q-6.6 0.9 -11.4 2.2M-3.4 0.8Q-6.6 -0.9 -8.7 -0.7"/><path class="h" d="M-6.7 11.6Q-14.8 7.4 -14.9 -0.6"/><path class="f" d="M-1.6 -1.2C-9.1 2.8 -16.2 3.1 -16.9 -1.5C-18.0 -5.9 -14.7 -9.5 -12.7 -9.7C-11.5 -13.1 -7.0 -15.1 -3.0 -14.1C2.0 -13.9 2.2 -8.1 -1.6 -1.2Z"/><path class="h" d="M-3.1 -1.4Q-6.6 -1.0 -8.7 -0.8M-2.9 -1.7Q-5.9 -2.6 -10.7 -4.1M-2.6 -2.0Q-4.7 -4.1 -6.5 -5.0M-2.3 -2.3Q-3.0 -5.1 -6.0 -8.7M-2.0 -2.5Q-1.1 -5.6 -1.9 -7.3"/><path class="h" d="M-14.9 -1.9Q-12.8 -9.8 -3.9 -12.3"/><path class="f" d="M0.8 -1.7C-5.9 -6.5 -8.4 -12.3 -3.6 -14.3C1.0 -16.5 6.0 -14.9 6.8 -13.4C11.0 -13.4 14.5 -10.4 14.6 -6.8C16.0 -2.7 9.6 -0.7 0.8 -1.7Z"/><path class="h" d="M0.6 -3.0Q-1.0 -5.7 -1.8 -7.4M1.0 -2.9Q1.1 -5.6 1.2 -10.0M1.4 -2.8Q3.0 -5.1 3.5 -6.9M1.8 -2.6Q4.7 -4.1 7.8 -7.6M2.2 -2.4Q5.9 -2.6 7.5 -3.9"/><path class="h" d="M-2.4 -12.8Q6.9 -13.5 12.4 -7.0"/><ellipse class="f" cx="0" cy="-1" rx="10.5" ry="9"/><path d="M-10 -2C-9 6 4 11 10 2M-9 -4C-6-11 7-11 9-3C10 3 2 7-4 4C-9 1-6-6 0-6C6-6 7 1 2 3C-2 4-5 0-2-3C0-5 4-3 2-1"/><path class="h" d="M-8 2q4 5 11 4M-7 4q4 4 9 3M-5 6q3 2 6 1M6-6q3 2 3 5M-5-3q1-3 4-4"/></g>
+          </svg>
+
+          <!-- Фото в арке и жемчужины (фото меняется в src) -->
+          <div class="portrait">
+            <img src="img/эльвира.jpg" alt="Эльвира Латыйпова" />
+            <i class="pearl p1"></i><i class="pearl p2"></i><i class="pearl p3"></i>
           </div>
-          <figure class="arch">
-            <img src="img/6.jpg" alt="Украшения ручной работы" width="900" height="1100" />
-          </figure>
+
+          <!-- Заголовок и кнопки -->
+          <p class="sign">Автор курса Эльвира Латыйпова</p>
+          <h1>Создание украшений с нуля</h1>
+          <p class="lead center">
+            От первого украшения до собственного творческого бизнеса. Освой создание украшений,
+            найди свой стиль и открой новые возможности вместе с Эльвирой Латыйповой.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#tariffs">Выбрать тариф</a>
+            <a class="btn ghost" href="#about">Подробнее об обучении</a>
+          </div>
         </div>
       </section>
 
@@ -973,7 +1049,7 @@ dialog p {
       <section id="author" class="tint">
         <div class="wrap split">
           <figure class="arch reveal">
-            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMTAwMCIgdmlld0JveD0iMCAwIDgwMCAxMDAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YzZWFkZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzY2NiOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjEwMDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAwLjAgNDYwLjApIHNjYWxlKDEuMzMzMzMzMzMzMzMzMzMzMykiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSI0MDAuMCIgeT0iNjA2LjY2NjY2NjY2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjM0LjY2NjY2NjY2NjY2NjY2NCIgZmlsbD0iIzZiNGEzYyI+0KTQvtGC0L4g0K3Qu9GM0LLQuNGA0Ys8L3RleHQ+PC9zdmc+" alt="Эльвира Латыйпова" loading="lazy" />
+            <img src="img/процесс.JPG" alt="Эльвира Латыйпова" loading="lazy" />
           </figure>
           <div class="author-text reveal">
             <p class="sign">Твой наставник — Эльвира Латыйпова</p>
@@ -1008,8 +1084,8 @@ dialog p {
       <section id="about">
         <div class="wrap split">
           <div class="collage reveal">
-            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iMTAwMCIgdmlld0JveD0iMCAwIDgwMCAxMDAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YzZWFkZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzY2NiOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjEwMDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAwLjAgNDYwLjApIHNjYWxlKDEuMzMzMzMzMzMzMzMzMzMzMykiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSI0MDAuMCIgeT0iNjA2LjY2NjY2NjY2NjY2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjM0LjY2NjY2NjY2NjY2NjY2NCIgZmlsbD0iIzZiNGEzYyI+0KTQvtGC0L4g0L/RgNC+0YbQtdGB0YHQsCAxPC90ZXh0Pjwvc3ZnPg==" alt="Процесс создания украшения" loading="lazy" /><img
-              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmYmVlZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlOWNmZDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAwLjAgMzYwLjApIHNjYWxlKDEuMzMzMzMzMzMzMzMzMzMzMykiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSI0MDAuMCIgeT0iNTA2LjY2NjY2NjY2NjY2NjYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNC42NjY2NjY2NjY2NjY2NjQiIGZpbGw9IiM2YjRhM2MiPtCk0L7RgtC+INC/0YDQvtGG0LXRgdGB0LAgMjwvdGV4dD48L3N2Zz4="
+            <img src="img/8.jpg" alt="Процесс создания украшения" loading="lazy" /><img
+              src="img/процесс4.jpg"
               alt="Материалы в работе"
               loading="lazy"
             />
@@ -1157,7 +1233,7 @@ dialog p {
           <figure class="reveal">
             <img
               class="round"
-              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjgwMCIgdmlld0JveD0iMCAwIDEwMDAgODAwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2Y3ZTRlNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2VhZDdjNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTAwLjAgMzYwLjApIHNjYWxlKDEuMzMzMzMzMzMzMzMzMzMzMykiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4ODQ0ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiPgo8cGF0aCBkPSJNLTcwLTI1TC00MC02MEg0MEw3MC0yNUwwIDU1Wk0tNzAtMjVINzBNLTQwLTYwTC0yMi0yNUwwLTYwTDIyLTI1TDQwLTYwTS0yMi0yNUwwIDU1TDIyLTI1Ii8+PC9nPgo8dGV4dCB4PSI1MDAuMCIgeT0iNTA2LjY2NjY2NjY2NjY2NjYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNC42NjY2NjY2NjY2NjY2NjQiIGZpbGw9IiM2YjRhM2MiPtCk0L7RgtC+INC90LDQsdC+0YDQsCAo0LHQvtC60YHQsCk8L3RleHQ+PC9zdmc+"
+              src="img/бокс.jpg"
               alt="Набор с инструментами, бусинами и фурнитурой"
               loading="lazy"
             />
@@ -1292,67 +1368,86 @@ dialog p {
           <h2 class="center">Частые вопросы</h2>
           <details class="acc">
             <summary><span>Подойдёт ли обучение новичкам?</span></summary>
-            <p>
-              Да. Обучение построено с нуля и подходит тем, кто никогда раньше не создавал
-              украшения.
-            </p>
+            <ul>
+              <li>Обучение с нуля. Программа составлена специально для тех, кто никогда не работал с украшениями.</li>
+              <li>Пошаговый путь. Мы начнем с основ: изучим необходимые инструменты и способы соединения деталей.</li>
+              <li>Постепенное усложнение. Вы будете двигаться от простых изделий к более замысловатым. Никакой спешки — только последовательное освоение мастерства.</li>
+              <li>Результат. По итогам курса у вас будет готовый набор из 14 уникальных работ.</li>
+            </ul>
           </details>
           <details class="acc">
-            <summary><span>Нужен ли опыт создания украшений?</span></summary>
-            <p>Нет, опыт не нужен. Уроки пошаговые, в записи.</p>
+            <summary><span>Нужен ли опыт или особый талант?</span></summary>
+            <ul>
+              <li>Опыт не требуется. Вам не нужно иметь предварительную подготовку или навыки ремесла.</li>
+              <li>Доступность. Уроки записаны максимально понятно и подробно. Инструкции настолько просты, что с ними справится даже ребенок.</li>
+              <li>Техника вместо таланта. Я даю четкую последовательность действий, которая позволяет получить красивый результат без врожденного дара.</li>
+            </ul>
           </details>
           <details class="acc">
-            <summary><span>Какие инструменты необходимы?</span></summary>
-            <p>
-              Инструменты и виды креплений разбираются в обучении. Всё нужное для 14 украшений
-              собрано в боксе, он приобретается отдельно.
-              <span class="todo">Добавьте список инструментов.</span>
-            </p>
+            <summary><span>Какие инструменты понадобятся?</span></summary>
+            <ul>
+              <li>Минимальный набор. Для начала работы вам не потребуется дорогостоящее оборудование.</li>
+              <li>Три главных предмета. Вам необходимы только три базовых инструмента: круглогубцы, плоскогубцы и кусачки.</li>
+            </ul>
           </details>
           <details class="acc">
-            <summary><span>Сколько длится обучение?</span></summary>
-            <p>
-              Вы проходите уроки в записи.
-              <span class="todo">Укажите примерную длительность программы.</span>
-            </p>
+            <summary><span>Сколько времени занимает обучение?</span></summary>
+            <ul>
+              <li>Средний срок — один месяц. Это время необходимо для качественного освоения всех основ.</li>
+              <li>Ваш темп. Срок завершения курса зависит только от вас: от вашего желания и того, сколько времени вы готовы уделять занятиям.</li>
+            </ul>
           </details>
           <details class="acc">
             <summary><span>Как долго доступен курс?</span></summary>
             <p>
-              Доступ к урокам открыт на 12 месяцев. Закрытый канал поставщиков доступен навсегда.
+              При выборе тарифа 
+"Самостоятельный" доступ к урокам 12 месяцев.
+<br>
+При выборе тарифа "ВИП" доступ к урокам бессрочный.
             </p>
           </details>
           <details class="acc">
             <summary><span>В чём отличие тарифов?</span></summary>
             <p>
-              «Самостоятельный» проходят без обратной связи. В «ВИП» добавлены темы про социальные
-              сети, первый мастер-класс и сотрудничество с салонами и шоурумами, а также чат,
-              поддержка 24/7 и одна офлайн-встреча.
+              Тариф"ВИП" включает следующие уроки: 
             </p>
+            <ul>
+              <li>Как упаковать социальные сети?</li>
+              <li>Как провести свой первый МК?</li>
+              <li>Как начать сотрудничество с бьюти-салонами и шоурумами?</li>
+            </ul>
           </details>
           <details class="acc">
             <summary><span>Можно ли приобрести бокс отдельно?</span></summary>
             <p>
               Бокс оплачивается отдельно от курса и стоит 9 999 ₽.
-              <span class="todo">Уточните, можно ли купить бокс без курса.</span>
             </p>
           </details>
           <details class="acc">
-            <summary><span>Как проходит VIP-сопровождение?</span></summary>
-            <p>
-              В тариф входят поддержка 24/7, чат единомышленниц и одна офлайн-встреча с участницами.
-              <span class="todo">Опишите, где и как проходит общение, город и дату встречи.</span>
-            </p>
+            <summary><span>Как проходит личное сопровождение?</span></summary>
+            <ul>
+              <li>Прямая связь. Вы получаете доступ ко мне напрямую. Я всегда на связи и готова ответить на любые ваши вопросы.</li>
+              <li>Построение дела. Я помогу вам не просто создавать украшения, но и выстроить полноценное дело. Расскажу, как я организовала свой рабочий процесс.</li>
+              <li>Уникальные приемы. Поделюсь своими авторскими методами и секретами мастерства, которые помогут вам выделяться среди других.</li>
+              <li>Передача опыта. Вы получите мой практический опыт: от выбора материалов до стратегии продвижения.</li>
+              <li>Помощь с закупками. Я помогу вам сделать первый шаг в снабжении: научу выбирать качественные детали и помогу оформить первый заказ у поставщиков.</li>
+            </ul>
           </details>
           <details class="acc">
-            <summary><span>Выдаётся ли сертификат?</span></summary>
-            <p>Да, в обоих тарифах есть сертификат о прохождении обучения.</p>
+            <summary><span>Выдается ли сертификат о прохождении курса?</span></summary>
+            <ul>
+              <li>Подтверждение мастерства. По окончании обучения вы получаете сертификат, подтверждающий ваши навыки.</li>
+              <li>Ваш формат. Вы можете выбрать удобный для вас вид документа: бумажный или электронный.</li>
+              <li>Простое оформление. Вам достаточно сообщить о своем выборе после завершения курса, и я подготовлю документ.</li>
+            </ul>
           </details>
           <details class="acc">
             <summary><span>Как приобрести обучение?</span></summary>
             <p>
-              Выберите тариф и нажмите кнопку на его карточке.
-              <span class="todo">Опишите порядок оплаты.</span>
+              Выбрать удобный для вас способ:
+Оформить заявку на сайте. Просто заполните форму, и я свяжусь с вами для уточнения деталей.
+Связаться напрямую. Вы можете написать мне в личные сообщения в социальных сетях или воспользоваться контактами, указанными ниже.
+Быстрая ссылка. [Перейти к оплате/заявке по ссылке] — самый быстрый способ начать обучение.
             </p>
           </details>
         </div>
@@ -1522,7 +1617,7 @@ const PROGRAM = [
    2. Программа обучения
    3. Всплывающие окна и кнопки покупки
    4. Галерея
-   5. Мобильное меню
+   5. Подсветка меню
    6. Появление блоков при прокрутке
    Тексты и ссылки лежат в data.js
    ========================================================= */
@@ -1629,20 +1724,29 @@ lightbox.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") showPhoto(current + 1);
 });
 
-/* ---------- 5. Мобильное меню ---------- */
+/* ---------- 5. Меню: подсветка текущего раздела ---------- */
 const nav = $("#nav");
-const burger = $("#burger");
+const navLinks = $$("#nav a");
+let activeLink = null;
 
-function toggleMenu(isOpen) {
-  nav.classList.toggle("open", isOpen);
-  burger.setAttribute("aria-expanded", isOpen);
+function markSection() {
+  // последний раздел, верх которого уже поднялся под шапку
+  const link = navLinks.findLast(
+    (item) => $(item.hash).getBoundingClientRect().top < window.innerHeight * 0.4,
+  );
+  if (link === activeLink) return;
+
+  activeLink?.classList.remove("active");
+  link?.classList.add("active");
+  activeLink = link;
+
+  // на телефоне подвигаем ленту кнопок, чтобы активная была видна
+  const left = link ? link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2 : 0;
+  nav.scrollTo({ left, behavior: "smooth" });
 }
 
-burger.onclick = () => toggleMenu(!nav.classList.contains("open"));
-
-$$("#nav a").forEach((link) => {
-  link.addEventListener("click", () => toggleMenu(false));
-});
+window.addEventListener("scroll", markSection, { passive: true });
+markSection();
 
 /* ---------- 6. Появление блоков при прокрутке ---------- */
 if ("IntersectionObserver" in window) {
